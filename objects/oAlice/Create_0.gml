@@ -88,6 +88,7 @@ stabbing = false;
 dashing = false;
 dashDir = 0;
 dashOver = false;
+endDashStab = false;
 canSpawnHitbox = false;
 bufferedStab = false;
 attackCooldown = 10;
