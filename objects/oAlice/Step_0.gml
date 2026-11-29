@@ -294,7 +294,7 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Attack
-	if(!slashing && (attackKeyBuffered || (superKeyBuffered) && canSlash < 0)
+	if(!slashing && (attackKeyBuffered || superKeyBuffered) && canSlash < 0)
 	{
 		// Reset Buffer
 		attackKeyBuffered = false;
