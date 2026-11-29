@@ -11,6 +11,7 @@ if(canHit)
 		shieldHp -= 2;
 		flash = 5;
 		PlayRandomSwordHitSound();
+		instance_destroy(oHitstopQuick);
 		instance_create_layer(x,y,"Instances",oHitstopQuick);
 		instance_create_layer(x-14,y,"VFX",oHitStabGreenVFX);
 		for(var i = 0; i < 5; i++)
@@ -24,6 +25,7 @@ if(canHit)
 		shieldHp -= 2;
 		flash = 5;
 		PlayRandomSwordHitSound();
+		instance_destroy(oHitstopQuick);
 		instance_create_layer(x,y,"Instances",oHitstopQuick);
 		instance_create_layer(x+14,y,"VFX",oHitStabGreenVFXLeft);
 		for(var i = 0; i < 5; i++)
@@ -75,6 +77,7 @@ if(canHit)
 			instance_create_layer(x,y,"VFX",oParticleExplode);
 		}
 		instance_destroy(oHitstopLong);
+		instance_destroy(oHitstop);
 		instance_destroy(oHitstopQuick);
 		instance_create_layer(x,y,"Instances",oHitstopLong);
 		ScreenShake(5,20);
@@ -88,7 +91,8 @@ if(canHit)
 		{
 			instance_create_layer(x,y,"VFX",oParticleExplode);
 		}
-		instance_destroy(oHitstopLong);
+		instance_destroy(oHitstopLong);  
+		instance_destroy(oHitstop);
 		instance_destroy(oHitstopQuick);
 		instance_create_layer(x,y,"Instances",oHitstopLong);
 		ScreenShake(4,20);

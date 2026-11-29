@@ -155,21 +155,113 @@ if(!global.paused && !global.hitPause)
 
 	y += ySpd;
 	
-	// Animation cancel into stab
+	// Animation cancel into stab or dash
 	if(superKeyBuffered && (!slashing || canSpawnHitbox))
 	{	
-		slashing = false;	
-		canSlash = -1;
-		alarm[0] = -1;
-		if(instance_exists(oEnemy)) oEnemy.canHit = true;
-		if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
-		if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
-		if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
-		if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
-		canSpawnHitbox = false;
+		// If there is not an enemy in range, dash forward
+		if(!place_meeting(x+(face*28),y,oEnemy))
+		{
+			var _speedValue = moveSpd + 3;
+			dashing = true;
+			dashDir = face;
+			dashOver = false;
+			moveSpd = _speedValue;
+			if(rightKey)
+			{
+				xSpd = _speedValue;
+			}
+			else if(leftKey)
+			{
+				xSpd = -_speedValue;
+			}
+			else
+			{
+				xSpd = _speedValue * sign(face);
+			}
+			dashVFX = instance_create_layer(x,y,"VFX",oDashVFX);
+			if (face == -1) dashVFX.image_xscale = -1;
+			if(rightKey)
+			{
+				for(var i = 0; i < 5; i++)
+				{
+					instance_create_layer(x-8,y+2,"VFX",oDashDustVFXLeft);
+				}
+			}
+			else if(leftKey)
+			{
+				for(var i = 0; i < 5; i++)
+				{
+					instance_create_layer(x+8,y+2,"VFX",oDashDustVFXRight);
+				}
+			}
+			alarm[1] = room_speed * 0.25;
+			dashParticles = instance_create_layer(x,y,"Instances",oPlayerDashParticle);
+			alarm[2] = room_speed * 0.05;
+			if (airborne)
+			{
+				airDash = true;
+			}
+			audio_play_sound(snd_Dash,5,false);
+		}
+		// Otherwise, just stab right here
+		else
+		{
+			slashing = false;	
+			canSlash = -1;
+			alarm[0] = -1;
+			if(instance_exists(oEnemy)) oEnemy.canHit = true;
+			if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
+			if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
+			if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
+			if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+			canSpawnHitbox = false;
+		}
 	}
 	
 	canSlash--;
+	
+	// Changes while dashing
+	if(dashing)
+	{
+		if(airDash)
+		{
+			ySpd = 0;
+		}
+		else
+		{
+			if(airborne)
+			{
+				moveSpd -= 0.035;
+				if(moveSpd < oldMoveSpd) moveSpd = oldMoveSpd;
+			}
+		}
+	}
+	else
+	{
+		moveSpd = oldMoveSpd;
+	}
+	
+	// End Dash
+	if(dashOver)
+	{
+		// If an air dash, stop immediately
+		if(airDash)
+		{
+			dashing = false;
+			airDash = false;
+			instance_destroy(dashParticles);
+		}
+		// Otherwise end when touching the ground or holding a different direction
+		else
+		{
+			if(!airborne || face != dashDir)
+			{
+				dashing = false;
+				airDash = false;
+				instance_destroy(dashParticles);
+			}
+		}
+	}
 
 	// Attack
 	if(!slashing && (attackKeyBuffered || superKeyBuffered) && canSlash < 0)
@@ -254,7 +346,9 @@ else
 // Sprite Control
 if(abs(xSpd) > 0)
 {	
-	if(stabbing)
+	if(dashing)
+		sprite_index = dashSpr;
+	else if(stabbing)
 		sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;
@@ -265,7 +359,9 @@ if(abs(xSpd) > 0)
 }
 if(xSpd == 0)
 {
-	if(stabbing)
+	if(dashing)
+		sprite_index = dashSpr;
+	else if(stabbing)
 		sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;
@@ -276,7 +372,9 @@ if(xSpd == 0)
 }
 if(!onGround)
 {
-	if(stabbing)
+	if(dashing)
+		sprite_index = dashSpr;
+	else if(stabbing)
 		sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;

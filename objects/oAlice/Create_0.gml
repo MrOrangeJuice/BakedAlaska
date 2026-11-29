@@ -49,6 +49,7 @@ dashSpr = sAliceDash;
 face = 1;
 moveDir = 0;
 moveSpd = 2;
+oldMoveSpd = moveSpd;
 xSpd = 0;
 ySpd = 0;
 
@@ -80,10 +81,13 @@ landed = false;
 
 // Sword
 canAirDash = true;
+airDash = true;
 slashing = false;
 canSlash = 0;
 stabbing = false;
 dashing = false;
+dashDir = 0;
+dashOver = false;
 canSpawnHitbox = false;
 bufferedStab = false;
 attackCooldown = 10;
