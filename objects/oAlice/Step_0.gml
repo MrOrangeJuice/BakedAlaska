@@ -155,6 +155,9 @@ if(!global.paused && !global.hitPause)
 		// "Collide"
 		ySpd = 0;
 	}
+	
+	if(airDash || stabbing)
+		ySpd = 0;
 
 	y += ySpd;
 	
@@ -222,7 +225,7 @@ if(!global.paused && !global.hitPause)
 			PlayRandomSwordSound();
 			slashing = true;
 			stabbing = true;
-			alarm[0] = room_speed * 0.1;
+			alarm[0] = room_speed * 0.05;
 			canSlash = attackCooldown;
 			image_index = 0;
 		}
@@ -237,17 +240,10 @@ if(!global.paused && !global.hitPause)
 	// Changes while dashing
 	if(dashing)
 	{	
-		if(airDash)
+		if(airborne)
 		{
-			ySpd = 0;
-		}
-		else
-		{
-			if(airborne)
-			{
-				moveSpd -= 0.035;
-				if(moveSpd < oldMoveSpd) moveSpd = oldMoveSpd;
-			}
+			moveSpd -= 0.035;
+			if(moveSpd < oldMoveSpd) moveSpd = oldMoveSpd;
 		}
 		
 		// End early and stab if you hit an enemy or target
@@ -271,7 +267,7 @@ if(!global.paused && !global.hitPause)
 			PlayRandomSwordSound();
 			slashing = true;
 			stabbing = true;
-			alarm[0] = room_speed * 0.1;
+			alarm[0] = room_speed * 0.05;
 			canSlash = attackCooldown;
 			image_index = 0;
 		}

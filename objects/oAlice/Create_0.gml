@@ -81,7 +81,7 @@ landed = false;
 
 // Sword
 canAirDash = true;
-airDash = true;
+airDash = false;
 slashing = false;
 canSlash = 0;
 stabbing = false;
