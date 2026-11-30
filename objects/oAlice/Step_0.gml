@@ -218,7 +218,18 @@ if(!global.paused && !global.hitPause)
 			if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
 			if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
 			canSpawnHitbox = false;
+			
+			PlayRandomSwordSound();
+			slashing = true;
+			stabbing = true;
+			alarm[0] = room_speed * 0.1;
+			canSlash = attackCooldown;
+			image_index = 0;
 		}
+		
+		// Reset Buffer
+		superKeyBuffered = false;
+		superKeyBufferTimer = 0;
 	}
 	
 	canSlash--;
@@ -257,7 +268,12 @@ if(!global.paused && !global.hitPause)
 			airDash = false;
 			instance_destroy(dashParticles);
 			
-			superKeyBuffered = true;
+			PlayRandomSwordSound();
+			slashing = true;
+			stabbing = true;
+			alarm[0] = room_speed * 0.1;
+			canSlash = attackCooldown;
+			image_index = 0;
 		}
 		
 		// End early if you hold back
@@ -294,7 +310,7 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Attack
-	if(!slashing && (attackKeyBuffered || superKeyBuffered) && canSlash < 0)
+	if(!slashing && attackKeyBuffered && canSlash < 0)
 	{
 		// Reset Buffer
 		attackKeyBuffered = false;
@@ -303,17 +319,8 @@ if(!global.paused && !global.hitPause)
 		PlayRandomSwordSound();
 		slashing = true;
 		alarm[0] = room_speed * 0.1;
-		if(superKeyBuffered) 
-		{
-			stabbing = true;
-			alarm[0] = room_speed * 0.1;
-		}
 		canSlash = attackCooldown;
 		image_index = 0;
-		
-		// Reset Buffer
-		superKeyBuffered = false;
-		superKeyBufferTimer = 0;
 	}
 	
 	// Attack hitbox
