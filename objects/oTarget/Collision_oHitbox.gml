@@ -49,6 +49,17 @@ if(canHit)
 			instance_create_layer(x,y,"VFX",oParticleStabOrangeVFXLeft);
 		}
 	}
+	if(other.object_index == oStabHitboxDown)
+	{
+		flash = 5;
+		PlayRandomStabHitSound();
+		instance_create_layer(x,y,"Instances",oHitstop);
+		//instance_create_layer(x+14,y,"VFX",oHitStabOrangeVFXLeft);
+		for(var i = 0; i < 20; i++)
+		{
+			instance_create_layer(x,y,"VFX",oParticleStabOrangeVFXDown);
+		}
+	}
 	if(hp <= 0)
 	{
 		for(var i = 0; i < 20; i++)

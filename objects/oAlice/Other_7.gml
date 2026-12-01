@@ -5,8 +5,19 @@ if(sprite_index == landSpr)
 
 if(slashing || stabbing)
 {
+	if(stabDown)
+	{
+		jumpKeyBuffered = false;
+		jumpKeyBufferTimer = 0;
+	
+		jumpCount++;
+	
+		ySpd = jspd * 2;
+	}
+	
 	slashing = false;	
 	stabbing = false;
+	stabDown = false;
 	canSlash = true;
 	if(instance_exists(oEnemy)) oEnemy.canHit = true;
 	if(instance_exists(oTarget)) oTarget.canHit = true;
@@ -14,5 +25,6 @@ if(slashing || stabbing)
 	if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
 	if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
 	if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+	if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
 	canSpawnHitbox = false;
 }

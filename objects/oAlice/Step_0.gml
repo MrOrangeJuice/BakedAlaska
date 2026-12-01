@@ -213,6 +213,7 @@ if(!global.paused && !global.hitPause)
 		else
 		{
 			slashing = false;	
+				
 			canSlash = -1;
 			alarm[0] = -1;
 			if(instance_exists(oEnemy)) oEnemy.canHit = true;
@@ -220,6 +221,7 @@ if(!global.paused && !global.hitPause)
 			if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
 			if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
 			if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+			if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
 			canSpawnHitbox = false;
 			
 			PlayRandomSwordSound();
@@ -228,6 +230,16 @@ if(!global.paused && !global.hitPause)
 			alarm[0] = room_speed * 0.05;
 			canSlash = attackCooldown;
 			image_index = 0;
+			
+			target = instance_place(x+(face*20),y,oTarget);
+			if(target)
+			{
+				x = target.x - (4 * face);
+				y = target.y - 8;
+		
+				SetOnGround(false);
+				stabDown = true;
+			}
 		}
 		
 		// Reset Buffer
@@ -250,6 +262,17 @@ if(!global.paused && !global.hitPause)
 		if(place_meeting(x+(face*20),y,oEnemy) || place_meeting(x+(face*20),y,oTarget))
 		{
 			slashing = false;	
+			
+			target = instance_place(x+(face*20),y,oTarget);
+			if(target)
+			{
+				x = target.x - (4 * face);
+				y = target.y - 8;
+		
+				SetOnGround(false);
+				stabDown = true;
+			}
+			
 			canSlash = -1;
 			alarm[0] = -1;
 			if(instance_exists(oEnemy)) oEnemy.canHit = true;
@@ -257,6 +280,7 @@ if(!global.paused && !global.hitPause)
 			if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
 			if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
 			if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+			if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
 			canSpawnHitbox = false;
 			
 			dashOver = true;
@@ -324,18 +348,38 @@ if(!global.paused && !global.hitPause)
 	{
 		if(stabbing)
 		{
-			if(face == 1)
+			if(stabDown)
 			{
-				if(!instance_exists(oStabHitbox))
+				if(face == 1)
 				{
-					instance_create_layer(x,y,"Instances",oStabHitbox);
+					if(!instance_exists(oStabHitboxDown))
+					{
+						instance_create_layer(x,y,"Instances",oStabHitboxDown);
+					}
+				}
+				else if(face == -1)
+				{
+					if(!instance_exists(oStabHitboxDown))
+					{
+						instance_create_layer(x,y,"Instances",oStabHitboxDown);
+					}
 				}
 			}
-			else if(face == -1)
+			else
 			{
-				if(!instance_exists(oStabHitboxLeft))
+				if(face == 1)
 				{
-					instance_create_layer(x,y,"Instances",oStabHitboxLeft);
+					if(!instance_exists(oStabHitbox))
+					{
+						instance_create_layer(x,y,"Instances",oStabHitbox);
+					}
+				}
+				else if(face == -1)
+				{
+					if(!instance_exists(oStabHitboxLeft))
+					{
+						instance_create_layer(x,y,"Instances",oStabHitboxLeft);
+					}
 				}
 			}
 		}
@@ -374,6 +418,8 @@ else
 {
 	image_speed = 0;
 	alarm[0]++;
+	alarm[1]++;
+	alarm[2]++;
 }
 
 // Sprite Control
@@ -382,7 +428,10 @@ if(abs(xSpd) > 0)
 	if(dashing)
 		sprite_index = dashSpr;
 	else if(stabbing)
-		sprite_index = stabSpr;
+		if(stabDown)
+			sprite_index = stabDownSpr;
+		else
+			sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;
 	else if(landing)
@@ -395,7 +444,10 @@ if(xSpd == 0)
 	if(dashing)
 		sprite_index = dashSpr;
 	else if(stabbing)
-		sprite_index = stabSpr;
+		if(stabDown)
+			sprite_index = stabDownSpr;
+		else
+			sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;
 	else if(landing)
@@ -408,7 +460,10 @@ if(!onGround)
 	if(dashing)
 		sprite_index = dashSpr;
 	else if(stabbing)
-		sprite_index = stabSpr;
+		if(stabDown)
+			sprite_index = stabDownSpr;
+		else
+			sprite_index = stabSpr;
 	else if(slashing)
 		sprite_index = slashSpr;
 	else

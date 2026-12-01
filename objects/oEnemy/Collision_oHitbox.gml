@@ -69,6 +69,24 @@ if(canHit)
 			hitBlocked = true;
 		}
 	}
+	if(other.object_index == oStabHitboxDown)
+	{
+		//instance_create_layer(x+14,y,"VFX",oHitStabVFXLeft);
+		if(shieldBroken)
+		{
+			hp -= 6;
+			flash = 5;
+			PlayRandomStabHitSound();
+			for(var i = 0; i < 5; i++)
+			{
+				instance_create_layer(x,y,"VFX",oParticleStabVFXDown);
+			}
+		}
+		else
+		{
+			hitBlocked = true;
+		}
+	}
 	
 	if(hp <= 0)
 	{

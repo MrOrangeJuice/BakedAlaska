@@ -44,6 +44,7 @@ landSpr = sAliceLand;
 slashSpr = sAliceSlash;
 stabSpr = sAliceStab;
 dashSpr = sAliceDash;
+stabDownSpr = sAliceStabDown;
 
 // Moving
 face = 1;
@@ -85,6 +86,7 @@ airDash = false;
 slashing = false;
 canSlash = 0;
 stabbing = false;
+stabDown = false;
 dashing = false;
 dashDir = 0;
 dashOver = false;
