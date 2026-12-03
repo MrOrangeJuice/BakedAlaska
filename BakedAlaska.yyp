@@ -150,6 +150,7 @@
     {"id":{"name":"sBasicEnemy","path":"sprites/sBasicEnemy/sBasicEnemy.yy",},},
     {"id":{"name":"sBasicEnemyHurt","path":"sprites/sBasicEnemyHurt/sBasicEnemyHurt.yy",},},
     {"id":{"name":"sBlitz","path":"sprites/sBlitz/sBlitz.yy",},},
+    {"id":{"name":"sBlitzBig","path":"sprites/sBlitzBig/sBlitzBig.yy",},},
     {"id":{"name":"sBlitzFall","path":"sprites/sBlitzFall/sBlitzFall.yy",},},
     {"id":{"name":"sBlitzGrapple","path":"sprites/sBlitzGrapple/sBlitzGrapple.yy",},},
     {"id":{"name":"sBlitzGrappleAir","path":"sprites/sBlitzGrappleAir/sBlitzGrappleAir.yy",},},
