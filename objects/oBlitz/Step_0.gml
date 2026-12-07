@@ -124,7 +124,7 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Variable Jump Height
-	if (ySpd < 0 && !jumpKey) //if you're moving upwards in the air but not holding down jump
+	if ((ySpd < 0 && !jumpKey) || (ySpd < 0 && grappledInAir)) //if you're moving upwards in the air but not holding down jump
 	{
 		ySpd *= 0.85; //essentially, divide your vertical speed
 	}

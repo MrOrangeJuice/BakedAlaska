@@ -12,6 +12,7 @@ function SetOnGround(_val = true)
 			landed = true;
 			landing = true;
 			canAirGrapple = true;
+			grappledInAir = false;
 			airborne = false;
 		}
 	}
@@ -95,3 +96,4 @@ grappling = false;
 yanking = false;
 shootingDown = false;
 shootingForward = false;
+grappledInAir = false;

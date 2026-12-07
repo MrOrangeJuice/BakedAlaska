@@ -124,7 +124,7 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Variable Jump Height
-	if (ySpd < 0 && !jumpKey) //if you're moving upwards in the air but not holding down jump
+	if ((ySpd < 0 && !jumpKey) || (ySpd < 0 && dashedInAir)) //if you're moving upwards in the air but not holding down jump
 	{
 		ySpd *= 0.85; //essentially, divide your vertical speed
 	}
@@ -166,6 +166,7 @@ if(!global.paused && !global.hitPause)
 	{	
 		if(airborne)
 			canAirDash = false;
+			dashedInAir = true;
 		// If there is not an enemy in range, dash forward
 		if(!place_meeting(x+(face*20),y,oEnemy) && !place_meeting(x+(face*20),y,oTarget))
 		{

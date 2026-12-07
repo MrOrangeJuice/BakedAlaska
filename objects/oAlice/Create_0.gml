@@ -12,6 +12,7 @@ function SetOnGround(_val = true)
 			landed = true;
 			landing = true;
 			canAirDash = true;
+			dashedInAir = false;
 			airborne = false;
 		}
 	}
@@ -94,3 +95,4 @@ endDashStab = false;
 canSpawnHitbox = false;
 bufferedStab = false;
 attackCooldown = 10;
+dashedInAir = false;
