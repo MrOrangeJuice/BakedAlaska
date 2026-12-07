@@ -162,8 +162,10 @@ if(!global.paused && !global.hitPause)
 	y += ySpd;
 	
 	// Animation cancel into stab or dash
-	if(superKeyBuffered && (!slashing || canSpawnHitbox) && !dashing)
+	if(superKeyBuffered && (!slashing || canSpawnHitbox) && !dashing && canAirDash)
 	{	
+		if(airborne)
+			canAirDash = false;
 		// If there is not an enemy in range, dash forward
 		if(!place_meeting(x+(face*20),y,oEnemy) && !place_meeting(x+(face*20),y,oTarget))
 		{
@@ -212,7 +214,8 @@ if(!global.paused && !global.hitPause)
 		// Otherwise, just stab right here
 		else
 		{
-			slashing = false;	
+			slashing = false;
+			canAirDash = true;
 				
 			canSlash = -1;
 			alarm[0] = -1;
@@ -262,6 +265,7 @@ if(!global.paused && !global.hitPause)
 		if(place_meeting(x+(face*20),y,oEnemy) || place_meeting(x+(face*20),y,oTarget))
 		{
 			slashing = false;	
+			canAirDash = true;
 			
 			target = instance_place(x+(face*20),y,oTarget);
 			if(target)
