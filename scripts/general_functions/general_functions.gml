@@ -47,6 +47,7 @@ function getControls()
 	superKeyPressed = keyboard_check_pressed(ord("I")) || keyboard_check_pressed(ord("C")) || keyboard_check_pressed(vk_lshift) || mouse_check_button_pressed(mb_right); 
 	switchKeyPressed = keyboard_check_pressed(ord("U")) || keyboard_check_pressed(ord("V")) || keyboard_check_pressed(ord("Q"));
 	pauseKeyPressed = keyboard_check_pressed(vk_escape);
+	readKeyPressed = keyboard_check_pressed(vk_enter);
 	
 	global.controller = 0;
 	
