@@ -144,6 +144,8 @@
     {"id":{"name":"sAliceRun","path":"sprites/sAliceRun/sAliceRun.yy",},},
     {"id":{"name":"sAliceRunOld","path":"sprites/sAliceRunOld/sAliceRunOld.yy",},},
     {"id":{"name":"sAliceSlash","path":"sprites/sAliceSlash/sAliceSlash.yy",},},
+    {"id":{"name":"sAliceSlash2","path":"sprites/sAliceSlash2/sAliceSlash2.yy",},},
+    {"id":{"name":"sAliceSlashExp","path":"sprites/sAliceSlashExp/sAliceSlashExp.yy",},},
     {"id":{"name":"sAliceStab","path":"sprites/sAliceStab/sAliceStab.yy",},},
     {"id":{"name":"sAliceStabDown","path":"sprites/sAliceStabDown/sAliceStabDown.yy",},},
     {"id":{"name":"sBackgroundTest","path":"sprites/sBackgroundTest/sBackgroundTest.yy",},},
