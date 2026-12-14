@@ -124,7 +124,7 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Variable Jump Height
-	if ((ySpd < 0 && !jumpKey) || (ySpd < 0 && dashedInAir)) //if you're moving upwards in the air but not holding down jump
+	if ((ySpd < 0 && !jumpKey) /*|| (ySpd < 0 && dashedInAir)*/) //if you're moving upwards in the air but not holding down jump
 	{
 		ySpd *= 0.85; //essentially, divide your vertical speed
 	}
@@ -335,11 +335,27 @@ if(!global.paused && !global.hitPause)
 	}
 
 	// Attack
-	if(!slashing && attackKeyBuffered && canSlash < 0)
+	if((!slashing || canSpawnHitbox) && attackKeyBuffered && canSlash < 0)
 	{
 		// Reset Buffer
 		attackKeyBuffered = false;
 		attackKeyBufferTimer = 0;
+		
+		// Progress combo
+		alarm[3] = -1;
+		combo++;
+		if(combo > 2)
+			combo = 0;
+			
+		canSlash = -1;
+		alarm[0] = -1;
+		if(instance_exists(oEnemy)) oEnemy.canHit = true;
+		if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
+		if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
+		if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
+		if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+		if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
+		canSpawnHitbox = false;
 		
 		PlayRandomSwordSound();
 		slashing = true;
@@ -425,6 +441,7 @@ else
 	alarm[0]++;
 	alarm[1]++;
 	alarm[2]++;
+	alarm[3]++;
 }
 
 // Sprite Control
@@ -438,7 +455,18 @@ if(abs(xSpd) > 0)
 		else
 			sprite_index = stabSpr;
 	else if(slashing)
-		sprite_index = slashSpr;
+		switch(combo)
+		{
+			case 0:
+				sprite_index = slashSpr;
+				break;
+			case 1:
+				sprite_index = slash2Spr;
+				break;
+			case 2:
+				sprite_index = slash3Spr;
+				break;
+		}
 	else if(landing)
 		sprite_index = landSpr;	
 	else
@@ -454,7 +482,18 @@ if(xSpd == 0)
 		else
 			sprite_index = stabSpr;
 	else if(slashing)
-		sprite_index = slashSpr;
+		switch(combo)
+		{
+			case 0:
+				sprite_index = slashSpr;
+				break;
+			case 1:
+				sprite_index = slash2Spr;
+				break;
+			case 2:
+				sprite_index = slash3Spr;
+				break;
+		}
 	else if(landing)
 		sprite_index = landSpr;	
 	else
@@ -470,7 +509,18 @@ if(!onGround)
 		else
 			sprite_index = stabSpr;
 	else if(slashing)
-		sprite_index = slashSpr;
+		switch(combo)
+		{
+			case 0:
+				sprite_index = slashSpr;
+				break;
+			case 1:
+				sprite_index = slash2Spr;
+				break;
+			case 2:
+				sprite_index = slash3Spr;
+				break;
+		}
 	else
 		if(ySpd > 0)
 			sprite_index = fallSpr;
