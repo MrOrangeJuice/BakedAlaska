@@ -11,3 +11,9 @@ if(keyboard_check_pressed(vk_escape) || gamepad_button_check_pressed(0,gp_start)
 		audio_play_sound(snd_PauseIn,5,false);
 	}
 }
+
+// Determine hitstop
+if(instance_exists(oHitstop))
+	global.hitPause = true;
+else
+	global.hitPause = false;

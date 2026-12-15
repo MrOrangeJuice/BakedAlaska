@@ -6,7 +6,7 @@ if(!global.paused && !global.hitPause)
 	image_speed = 1;
 	shootTimer--;
 	
-	getControls();
+	getControls(controllerSlot);
 
 	// X Movement
 	moveDir = rightKey - leftKey;

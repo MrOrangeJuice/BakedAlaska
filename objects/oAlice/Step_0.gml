@@ -1,6 +1,6 @@
 /// @description Update Physics
 
-getControls();
+getControls(controllerSlot);
 
 if(!global.paused && !global.hitPause)
 {
