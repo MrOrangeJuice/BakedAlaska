@@ -116,6 +116,9 @@ if(!global.paused && !global.hitPause)
 		jumpKeyBufferTimer = 0;
 	
 		jumpCount++;
+		
+		if(stabbing)
+			jumpedOutOfDash = true;
 	
 		ySpd = jspd;
 		SetOnGround(false);
@@ -156,7 +159,7 @@ if(!global.paused && !global.hitPause)
 		ySpd = 0;
 	}
 	
-	if(airDash || stabbing)
+	if(airDash || (stabbing && !jumpedOutOfDash))
 		ySpd = 0;
 
 	y += ySpd;
@@ -426,10 +429,17 @@ if(!global.paused && !global.hitPause)
 	// Switch
 	if(switchKeyPressed && !slashing)
 	{
+		for(var i = 0; i < 20; i++)
+		{
+			instance_create_layer(x,y-8,"VFX",oParticleExplode);
+		}
+		
 		newPlayer = instance_create_layer(x,y,"Instances",oBlitz);	
 		newPlayer.xSpd = xSpd;
 		newPlayer.ySpd = ySpd;
 		newPlayer.face = face;
+		newPlayer.controllerSlot = controllerSlot;
+		audio_play_sound(snd_Switch,5,false);
 		if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
 		if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
 		instance_destroy();

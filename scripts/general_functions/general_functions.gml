@@ -1,6 +1,6 @@
 function controlsSetup()
 {
-	jumpBufferTime = 10;
+	jumpBufferTime = 15;
 	
 	jumpKeyBuffered = 0;
 	jumpKeyBufferTimer = 0;

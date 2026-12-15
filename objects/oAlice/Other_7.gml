@@ -27,6 +27,7 @@ if(slashing || stabbing)
 	if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
 	if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
 	canSpawnHitbox = false;
+	jumpedOutOfDash = false;
 	
 	alarm[3] = room_speed * 0.5;
 }

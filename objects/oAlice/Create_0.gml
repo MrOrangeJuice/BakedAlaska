@@ -98,4 +98,5 @@ canSpawnHitbox = false;
 bufferedStab = false;
 attackCooldown = 10;
 dashedInAir = false;
+jumpedOutOfDash = false;
 combo = 2;

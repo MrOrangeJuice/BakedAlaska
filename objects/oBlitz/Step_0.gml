@@ -277,10 +277,17 @@ if(!global.paused && !global.hitPause)
 	// Switch
 	if(switchKeyPressed && !grappling && !yanking)
 	{
+		for(var i = 0; i < 20; i++)
+		{
+			instance_create_layer(x,y-8,"VFX",oParticleExplodeBlue);
+		}
+		
 		newPlayer = instance_create_layer(x,y,"Instances",oAlice);	
 		newPlayer.xSpd = xSpd;
 		newPlayer.ySpd = ySpd;	
 		newPlayer.face = face;
+		newPlayer.controllerSlot = controllerSlot;
+		audio_play_sound(snd_Switch,5,false);
 		instance_destroy();
 	}
 }
