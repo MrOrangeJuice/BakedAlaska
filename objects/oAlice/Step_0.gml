@@ -170,8 +170,110 @@ if(!global.paused && !global.hitPause)
 		if(airborne)
 			canAirDash = false;
 			dashedInAir = true;
-		// If there is not an enemy in range, dash forward
-		if(!place_meeting(x+(face*20),y,oEnemy) && !place_meeting(x+(face*20),y,oTarget))
+			
+		var _enemy = instance_place(x+(face*20),y,oEnemy)
+		var _target = instance_place(x+(face*20),y,oTarget);
+		
+		if(_enemy)
+		{
+			// Stab right here
+			if(_enemy.shieldBroken)
+			{
+				slashing = false;
+				canAirDash = true;
+				
+				canSlash = -1;
+				alarm[0] = -1;
+				if(instance_exists(oEnemy)) oEnemy.canHit = true;
+				if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
+				if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
+				if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
+				if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+				if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
+				canSpawnHitbox = false;
+			
+				PlayRandomSwordSound();
+				slashing = true;
+				stabbing = true;
+				alarm[0] = room_speed * 0.05;
+				canSlash = attackCooldown;
+				image_index = 0;
+			}
+			else if(_target)
+			{
+				slashing = false;
+				canAirDash = true;
+				
+				canSlash = -1;
+				alarm[0] = -1;
+				if(instance_exists(oEnemy)) oEnemy.canHit = true;
+				if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
+				if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
+				if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
+				if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+				if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
+				canSpawnHitbox = false;
+			
+				PlayRandomSwordSound();
+				slashing = true;
+				stabbing = true;
+				alarm[0] = room_speed * 0.05;
+				canSlash = attackCooldown;
+				image_index = 0;
+			
+				x = _target.x - (4 * face);
+				y = _target.y - 8;
+		
+				SetOnGround(false);
+				stabDown = true;
+			}
+			// Otherwise, dash forward
+			else
+			{
+				var _speedValue = 4;
+				dashing = true;
+				dashDir = face;
+				dashOver = false;
+				moveSpd = _speedValue;
+				if(rightKey)
+				{
+					xSpd = _speedValue;
+				}
+				else if(leftKey)
+				{
+					xSpd = -_speedValue;
+				}
+				else
+				{
+					xSpd = _speedValue * sign(face);
+				}
+				dashVFX = instance_create_layer(x,y,"VFX",oDashVFX);
+				if (face == -1) dashVFX.image_xscale = -1;
+				if(rightKey)
+				{
+					for(var i = 0; i < 5; i++)
+					{
+						instance_create_layer(x-8,y+2,"VFX",oDashDustVFXLeft);
+					}
+				}
+				else if(leftKey)
+				{
+					for(var i = 0; i < 5; i++)
+					{
+						instance_create_layer(x+8,y+2,"VFX",oDashDustVFXRight);
+					}
+				}
+				alarm[1] = room_speed * 0.3;
+				dashParticles = instance_create_layer(x,y,"Instances",oPlayerDashParticle);
+				alarm[2] = room_speed * 0.05;
+				if (airborne)
+				{
+					airDash = true;
+				}
+				audio_play_sound(snd_Dash,5,false);
+			}
+		}
+		else
 		{
 			var _speedValue = 4;
 			dashing = true;
@@ -215,39 +317,6 @@ if(!global.paused && !global.hitPause)
 			}
 			audio_play_sound(snd_Dash,5,false);
 		}
-		// Otherwise, just stab right here
-		else
-		{
-			slashing = false;
-			canAirDash = true;
-				
-			canSlash = -1;
-			alarm[0] = -1;
-			if(instance_exists(oEnemy)) oEnemy.canHit = true;
-			if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
-			if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
-			if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
-			if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
-			if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
-			canSpawnHitbox = false;
-			
-			PlayRandomSwordSound();
-			slashing = true;
-			stabbing = true;
-			alarm[0] = room_speed * 0.05;
-			canSlash = attackCooldown;
-			image_index = 0;
-			
-			target = instance_place(x+(face*20),y,oTarget);
-			if(target)
-			{
-				x = target.x - (4 * face);
-				y = target.y - 8;
-		
-				SetOnGround(false);
-				stabDown = true;
-			}
-		}
 		
 		// Reset Buffer
 		superKeyBuffered = false;
@@ -265,21 +334,51 @@ if(!global.paused && !global.hitPause)
 			if(moveSpd < oldMoveSpd) moveSpd = oldMoveSpd;
 		}
 		
-		// End early and stab if you hit an enemy or target
-		if(place_meeting(x+(face*20),y,oEnemy) || place_meeting(x+(face*20),y,oTarget))
+		var _enemy = instance_place(x+(face*20),y,oEnemy)
+		var _target = instance_place(x+(face*20),y,oTarget);
+		
+		if(_enemy)
+		{
+			// End early and stab if you hit an enemy or target
+			if(_enemy.shieldBroken)
+			{
+				slashing = false;	
+				canAirDash = true;
+			
+				canSlash = -1;
+				alarm[0] = -1;
+				if(instance_exists(oEnemy)) oEnemy.canHit = true;
+				if(instance_exists(oSlashHitbox)) instance_destroy(oSlashHitbox);
+				if(instance_exists(oSlashHitboxLeft)) instance_destroy(oSlashHitboxLeft);
+				if(instance_exists(oStabHitbox)) instance_destroy(oStabHitbox);
+				if(instance_exists(oStabHitboxLeft)) instance_destroy(oStabHitboxLeft);
+				if(instance_exists(oStabHitboxDown)) instance_destroy(oStabHitboxDown);
+				canSpawnHitbox = false;
+			
+				dashOver = true;
+				dashing = false;
+				airDash = false;
+				instance_destroy(dashParticles);
+			
+				PlayRandomSwordSound();
+				slashing = true;
+				stabbing = true;
+				alarm[0] = room_speed * 0.05;
+				canSlash = attackCooldown;
+				image_index = 0;
+			}
+		}
+		
+		if(_target)
 		{
 			slashing = false;	
 			canAirDash = true;
 			
-			target = instance_place(x+(face*20),y,oTarget);
-			if(target)
-			{
-				x = target.x - (4 * face);
-				y = target.y - 8;
+			x = _target.x - (4 * face);
+			y = _target.y - 8;
 		
-				SetOnGround(false);
-				stabDown = true;
-			}
+			SetOnGround(false);
+			stabDown = true;
 			
 			canSlash = -1;
 			alarm[0] = -1;
