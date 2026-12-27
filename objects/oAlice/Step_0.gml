@@ -368,8 +368,7 @@ if(!global.paused && !global.hitPause)
 				image_index = 0;
 			}
 		}
-		
-		if(_target)
+		else if(_target)
 		{
 			slashing = false;	
 			canAirDash = true;
