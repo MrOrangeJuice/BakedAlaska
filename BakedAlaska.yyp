@@ -151,6 +151,7 @@
     {"id":{"name":"sAliceSlashExp","path":"sprites/sAliceSlashExp/sAliceSlashExp.yy",},},
     {"id":{"name":"sAliceStab","path":"sprites/sAliceStab/sAliceStab.yy",},},
     {"id":{"name":"sAliceStabDown","path":"sprites/sAliceStabDown/sAliceStabDown.yy",},},
+    {"id":{"name":"sAliceV2","path":"sprites/sAliceV2/sAliceV2.yy",},},
     {"id":{"name":"sBackgroundTest","path":"sprites/sBackgroundTest/sBackgroundTest.yy",},},
     {"id":{"name":"sBasicEnemy","path":"sprites/sBasicEnemy/sBasicEnemy.yy",},},
     {"id":{"name":"sBasicEnemyHurt","path":"sprites/sBasicEnemyHurt/sBasicEnemyHurt.yy",},},
